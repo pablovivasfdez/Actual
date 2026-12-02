@@ -6,7 +6,8 @@ from pathlib import Path
 from typing import Sequence
 from core import MazeError, Maze
 from config import ConfigError, MazeConfig
-from app.controller import MazeController
+from revisar.app.controller import MazeController
+#from mazegen import MazeGenerator
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 DEFAULT_CONFIG = PROJECT_ROOT / "config" / "config.txt"
@@ -29,7 +30,21 @@ def main(argv: Sequence[str] | None = None) -> int:
     config_path = _config_path(arguments)
     try:
         maze_config = MazeConfig.from_file(config_path)
+        #Esto ya lo deja todo hecho y resuelto
         amazeing_maze = Maze(maze_config)
+        amazeing_maze.write_maze()
+        #si queremos podemos modificar mazegenerator pa que reciba el archivo ese y ya
+        """amazeing_maze = MazeGenerator(
+            width=maze_config.width,
+            height=maze_config.height,
+            entry=maze_config.entry,
+            exit=maze_config.exit,
+            perfect=maze_config.perfect,
+            seed=maze_config.seed,
+            algorithm=maze_config.algorithm,
+            pattern42=True
+        )
+        """
         controller = MazeController(maze_config)
         controller.run()
     except ConfigError as error:

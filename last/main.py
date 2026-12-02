@@ -20,6 +20,7 @@ from utils.MazeMenu import MazeMenu
 from themes.MazeThemes import MazeThemes
 from config.MazeConfig import MazeConfig
 from config.MazeConfigParser import MazeConfigParser
+from mazegen import MazeGenerator
 
 
 def check_a_maze_ing_config(config_file: str):

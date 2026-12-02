@@ -301,9 +301,10 @@ class MazeTheme():
             ] = MAZE_THEMES.get(theme_name.lower())
             return selected_maze_theme.get(self._theme_renderer_type)
         except Exception:
+            avail = ", ".join(MAZE_THEMES)
             raise ValueError(
                 f"Unknown palette '{theme_name}'. "
-                f"Available maze themes: {", ".join(MAZE_THEMES)}"
+                f"Available maze themes: {avail}"
             )
 
     @property

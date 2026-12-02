@@ -38,17 +38,25 @@ A default configuration file must be available in your Git repository.
 """
 
 """Carga y validación del fichero de configuración."""  
-from enum import StrEnum
+try:
+    from enum import StrEnum
+except ImportError:  # Python < 3.11
+    from enum import Enum
+
+    class StrEnum(str, Enum):
+        """Compat StrEnum para Python 3.10."""
+
+        def __str__(self) -> str:
+            return str(self.value)
 from pathlib import Path
 from pydantic import (
     BaseModel, Field, ConfigDict,
     model_validator, ValidationError
 )
-from typing import (
-    Any, Final, Optional, override
-)
-from __future__ import annotations
-from ..themes import (
+from typing import Any, Final, Optional
+from typing_extensions import override  # ya lo instaló pydantic
+#from __future__ import annotations
+from themes import (
     MazeThemes, MazeThemeRenderers,
     MAZE_THEMES, DEFAULT_MAZE_THEME,
     MAZE_RENDERERS, DEFAULT_MAZE_RENDERER
@@ -208,7 +216,8 @@ class MazeConfigParser:
             key for key in MANDATORY_KEYS if key not in config_values
         ]
         if missing:
-            raise ConfigError(f"Faltan claves obligatorias: {", ".join(missing)}.")
+            missing_keys = ", ".join(missing)
+            raise ConfigError(f"Faltan claves obligatorias: {missing_keys}.")
         width = self._parse_positive_int("WIDTH", config_values["WIDTH"])
         height = self._parse_positive_int("HEIGHT", config_values["HEIGHT"])
         entry = self._parse_coordinates("ENTRY", config_values["ENTRY"])
